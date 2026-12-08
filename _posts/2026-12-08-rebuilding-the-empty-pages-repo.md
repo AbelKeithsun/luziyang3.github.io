@@ -40,24 +40,26 @@ assets/js/    main.js（主题切换 · 导航 · 进度 · 目录高亮）
 
 ## 二、内容从哪来
 
-博客最怕的是<b>为了填而填</b>。这个站点的内容全部来自真实做过的项目——
-先写 `_data/projects.yml`（12 个开源项目的描述、技术栈、亮点，
-数据直接对着 GitHub 仓库 README 整理），再由项目反推出文章：
+博客最怕的是<b>为了填而填</b>。这个站点的内容全部来自真实接触过的项目——
+先写 `_data/projects.yml`（12 个项目的描述、技术栈、亮点，
+数据直接对着 GitHub 仓库 README 整理；其中 5 个是我写的，7 个是 Fork，
+每条都标了 `fork` 与上游仓库，页面上会显示 Fork 徽章），再由项目反推出文章：
 
-| 文章 | 对应的真实经验 |
+| 文章 | 对应来源 |
 |---|---|
-| disql 退出码恒为 0 | dm8-disql / dm8-dmq 项目 |
-| 五轨记忆设计 | dsh-memory-evolve 项目 |
-| MCP 上下文成本 | dsh-mcp-switch 项目 |
-| 本地优先设计 | Work-Review 项目 |
-| 圆点导航 | dsh-question-nav 项目 |
-| 双工作台 | DSH-better-sidebar 项目 |
-| 2FA 权限闸门 | lzy_totp 项目 |
+| disql 退出码恒为 0 | dm8-disql / dm8-dmq（我写的） |
+| MCP 上下文成本 | dsh-mcp-switch（我写的） |
+| 圆点导航 | dsh-question-nav（我写的） |
+| 2FA 权限闸门 | lzy_totp（我写的） |
+| 五轨记忆设计 | dsh-memory-evolve（Fork 自 csyangwen，读设计写笔记） |
+| 本地优先设计 | Work-Review（Fork 自 wm94i，读设计写笔记） |
+| 双工作台 | DSH-better-sidebar（Fork 自 omdsh-dev，读设计写笔记） |
 | 列名遮蔽与授权绕过 | 真实排障记录 |
 | macOS 逆向方法学 | REA / otool / Ghidra 实践 |
 
 原则是：<b>每篇文章背后都有一件真的发生过的事</b>。
 写不出来的东西就不写——模板文凑数比空白更糟。
+Fork 项目的文章只写"我从中学到什么"，不把上游作者的设计说成自己的。
 
 ## 三、结构与工程
 

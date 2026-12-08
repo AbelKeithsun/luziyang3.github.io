@@ -3,6 +3,8 @@
 
 - name: dsh-memory-evolve
   repo: AbelKeithsun/dsh-memory-evolve
+  fork: true
+  upstream: "csyangwen/dsh-memory-evolve"
   description: >-
     为 DeepSeek Harness 带来跨会话长期记忆与后台自我进化能力的纯插件实现：
     五轨记忆、git 分支感知、技能自我进化、四轨待办、COI 调度、会话广播、
@@ -19,6 +21,8 @@
 
 - name: DSH-better-sidebar
   repo: AbelKeithsun/DSH-better-sidebar
+  fork: true
+  upstream: "omdsh-dev/DSH-better-sidebar"
   description: >-
     DSH 的双工作台：原生右侧栏 + 自绘底部面板，并向所有第三方插件开放
     ctx.betterSidebar 服务。内置文件树、Git 提交图、可编辑编辑器、
@@ -95,6 +99,8 @@
 
 - name: Work-Review
   repo: AbelKeithsun/Work-Review
+  fork: true
+  upstream: "wm94i/Work-Review"
   description: >-
     本地优先的个人工作复盘工具：自动记录前台应用、浏览页面、窗口标题、
     使用时长与可选截图，整理成可回溯的时间线，并生成日报。
@@ -125,6 +131,8 @@
 
 - name: mynah
   repo: AbelKeithsun/mynah
+  fork: true
+  upstream: "honwee/mynah"
   description: >-
     可自托管的开源数字人：实时语音对话、管理控制台、知识库与频道发布。
     一个 GPU 或者没有 GPU 都能跑。
@@ -140,6 +148,9 @@
 
 - name: superting
   repo: AbelKeithsun/superting
+  fork: true
+  upstream: "sysusugan/superting"
+  fork_note: "基于上游二次开发，非 GitHub fork"
   description: >-
     超级听记：开源语音听记与会议转写应用，集成 FunASR SenseVoice
     本地中文转写引擎。
@@ -154,6 +165,8 @@
 
 - name: ung220z-tool
   repo: AbelKeithsun/ung220z-tool
+  fork: true
+  upstream: "Hut-hzf/ung220z-tool"
   description: >-
     UNG220Z（九联 / Unionman 中国移动光猫）一键凭据提取工具，
     仅限在自己设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。
@@ -168,6 +181,8 @@
 
 - name: ssh-mcp-server
   repo: AbelKeithsun/ssh-mcp-server
+  fork: true
+  upstream: "classfang/ssh-mcp-server"
   description: >-
     基于 SSH 的 MCP 服务器：让支持 MCP 协议的 AI 助手通过标准接口执行远程
     SSH 命令与文件传输，SSH 凭据完全留在本地，不暴露给模型。

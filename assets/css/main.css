@@ -764,3 +764,34 @@ a.tag-pill:hover { border-color: var(--accent); color: var(--accent-text); text-
   body { background: #fff; color: #000; }
   .page-shell-card { border: 0; box-shadow: none; padding: 0; }
 }
+
+/* ────────── Fork 标记 ────────── */
+.fork-badge {
+  display: inline-block;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  background: #fdf3e0;
+  border: 1px solid #f0d9ab;
+  color: #96701d;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .fork-badge {
+  background: #2c2412;
+  border-color: #55431d;
+  color: #e6bd6a;
+}
+
+.project-upstream {
+  margin: .1rem 0 .4rem;
+  font-size: .78rem;
+  color: var(--text-faint);
+  word-break: break-all;
+}
+.project-upstream a { color: var(--text-soft); text-decoration: underline; text-underline-offset: 2px; }
+.project-upstream a:hover { color: var(--accent-text); }
+.fork-note { opacity: .8; }

@@ -9,7 +9,7 @@ description: 造工具、拆东西、把踩过的坑写下来。
   <h1 class="hero-title">你好，我是<span class="accent">lzy</span></h1>
   <p class="hero-sub">
     后端与基础设施方向的开发者，常年跟数据库、中间件、CI 以及各种「看起来该有、其实没人写过」的
-    边角问题打交道。这里记录我做过的开源工具、拆过的软件，以及那些<b>只有自己踩过才写得出来</b>的排障经验。
+    边角问题打交道。这里记录我写过的开源工具、我 fork 来用的项目里读到的设计，以及那些<b>只有自己踩过才写得出来</b>的排障经验。
   </p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="{{ '/posts/' | relative_url }}">读文章</a>
@@ -23,8 +23,13 @@ description: 造工具、拆东西、把踩过的坑写下来。
       <span>篇文章</span>
     </div>
     <div class="hero-stat">
-      <b>{{ site.data.projects | size }}</b>
-      <span>个开源项目</span>
+      {% assign fork_count = site.data.projects | where: "fork", true | size %}
+      <b>{{ site.data.projects.size | minus: fork_count }}</b>
+      <span>个原创项目</span>
+    </div>
+    <div class="hero-stat">
+      <b>{{ fork_count }}</b>
+      <span>个 Fork 项目</span>
     </div>
     <div class="hero-stat">
       <b>2019</b>
@@ -80,19 +85,7 @@ description: 造工具、拆东西、把踩过的坑写下来。
 
   <div class="project-grid">
     {% for project in featured limit: 6 %}
-      <div class="project-card">
-        <div class="project-card-head">
-          <h3 class="project-name">
-            <a href="https://github.com/{{ project.repo }}" rel="noopener">{{ project.name }}</a>
-          </h3>
-        </div>
-        <p class="project-desc">{{ project.description | strip_newlines | truncate: 120 }}</p>
-        <div class="project-stack">
-          {%- for tech in project.stack %}
-            <span class="stack-chip">{{ tech }}</span>
-          {%- endfor %}
-        </div>
-      </div>
+      {% include project-card.html project=project truncate_words=48 %}
     {% endfor %}
   </div>
 </section>

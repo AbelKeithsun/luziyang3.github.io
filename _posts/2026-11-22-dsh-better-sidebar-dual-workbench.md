@@ -1,15 +1,26 @@
 ---
-title: 双工作台：给 DSH 做一个原生右侧栏之外的底部面板
+title: 双工作台：读 DSH-better-sidebar 的底部面板设计
 date: 2026-11-22 20:00:00 +0800
 categories: [DeepSeek Harness, 插件开发]
 tags: [DSH, 工作台, TypeScript, 插件]
-description: DSH-better-sidebar 的设计记录：为什么需要第二个工作台、ctx.betterSidebar 服务怎么开放给三方插件，以及启动体积的取舍。
+description: 笔记：DSH-better-sidebar 为什么做第二个工作台、ctx.betterSidebar 服务怎么开放给三方插件，以及启动体积的取舍。
+upstream: omdsh-dev/DSH-better-sidebar
 ---
+
+<div class="callout">
+  <p class="callout-title">归属说明</p>
+  <p>
+    <a href="https://github.com/omdsh-dev/DSH-better-sidebar">DSH-better-sidebar</a> 是
+    <a href="https://github.com/omdsh-dev">omdsh-dev</a> 的项目，我
+    <a href="https://github.com/AbelKeithsun/DSH-better-sidebar">fork</a> 了一份使用。
+    下面是我读它实现时的笔记，<b>设计功劳属于上游作者</b>。
+  </p>
+</div>
 
 Harness 的原生右侧栏解决了一部分问题：文件、预览、Git。但用久了会发现它<b>不够装</b>——
 文件树和终端抢同一个位置，看代码时想看子代理拓扑，得切过去再切回来。
 
-[`DSH-better-sidebar`](https://github.com/AbelKeithsun/DSH-better-sidebar) 的思路是：
+[`DSH-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) 的思路是：
 <b>不替换原生侧栏，而是加一个自绘的底部面板</b>，两者共存，按需分屏。
 
 ```
@@ -67,7 +78,7 @@ DSH-better-sidebar 提供底座
 启动时核心约 325KB，重的 chunk 按需加载。
 
 对 GUI 插件来说这个数字是要盯的——插件是加到用户每天打开的界面上的，
-每多 100KB 都是每次打开的负担。我的做法是：把"打开面板才用得到"的部分
+每多 100KB 都是每次打开的负担。上游的做法是：把"打开面板才用得到"的部分
 （编辑器、Mermaid 渲染、提交图）全部切成独立 chunk，首屏只加载面板框架。
 
 ## 一个版本适配的教训
@@ -92,11 +103,12 @@ const members = team?.members ?? derivedFromSubagentCatalog;
 
 ## 小结
 
-做这个插件我总结的三条：
+读完这个插件，我记下三条：
 
 1. <b>共存优于替换</b>——宿主在演进，插件的破损面要可控
 2. <b>有副作用的操作不该出现在"看"的路径里</b>——看图不 checkout
 3. <b>容器型能力要开放</b>——面板做好了给别人用，比每个插件各造一个强
 
-仓库在 [AbelKeithsun/DSH-better-sidebar](https://github.com/AbelKeithsun/DSH-better-sidebar)，
+上游仓库是 [omdsh-dev/DSH-better-sidebar](https://github.com/omdsh-dev/DSH-better-sidebar)，
+我的 fork 在 [AbelKeithsun/DSH-better-sidebar](https://github.com/AbelKeithsun/DSH-better-sidebar)，
 需要 DSH 0.2.2-rc.2+。

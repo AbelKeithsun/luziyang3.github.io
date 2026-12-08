@@ -1,18 +1,29 @@
 ---
-title: 给 AI 一个能跨会话记住你的记忆系统：dsh-memory-evolve 的五轨设计
+title: 读一套跨会话记忆系统的设计：dsh-memory-evolve 五轨记忆笔记
 date: 2026-11-28 14:00:00 +0800
 categories: [DeepSeek Harness, 插件开发]
 tags: [DSH, 记忆系统, TypeScript, 插件]
-description: AI 的对话是"一次性"的——换会话就忘了你是谁。记录 dsh-memory-evolve 五轨记忆的分层逻辑、写入确认机制与 git 分支感知。
+description: AI 的对话是"一次性"的——换会话就忘了你是谁。笔记：dsh-memory-evolve 五轨记忆的分层逻辑、写入确认机制与 git 分支感知。
+upstream: csyangwen/dsh-memory-evolve
 ---
+
+<div class="callout">
+  <p class="callout-title">归属说明</p>
+  <p>
+    <a href="https://github.com/csyangwen/dsh-memory-evolve">dsh-memory-evolve</a>
+    是 <a href="https://github.com/csyangwen">csyangwen</a> 的项目，我
+    <a href="https://github.com/AbelKeithsun/dsh-memory-evolve">fork</a> 了一份来用和读源码。
+    下面是我读它设计时的笔记与体会，<b>设计功劳属于上游作者</b>；文中的"我"指的是作为使用者和读者的我。
+  </p>
+</div>
 
 AI 助手有个结构性缺陷：<b>它的记忆是一次性的</b>。
 
 今天跟你聊了两小时的部署方案，明天开新会话，它不知道你是谁、不知道项目在哪个目录、
 不知道昨天那个端口冲突怎么解的。你得重新讲一遍。
 
-[`dsh-memory-evolve`](https://github.com/AbelKeithsun/dsh-memory-evolve) 就是为了解决这件事——
-给 DeepSeek Harness 插上一套跨会话的长期记忆。这篇文章讲设计，不讲用法（README 里有）。
+[`dsh-memory-evolve`](https://github.com/csyangwen/dsh-memory-evolve) 就是为了解决这件事——
+给 DeepSeek Harness 插上一套跨会话的长期记忆。这篇是设计笔记，不讲用法（README 里有）。
 
 ## 为什么是五轨，而不是一个"记忆文件"
 
@@ -37,7 +48,7 @@ AI 助手有个结构性缺陷：<b>它的记忆是一次性的</b>。
 
 ## 写入要确认：AI 不能擅自往记忆里写东西
 
-这是我个人最在意的设计。
+这是我作为使用者<b>最认可</b>的一处设计。
 
 记忆是<b>长期生效</b>的——写错一条，之后每个会话都会被它污染。所以 `dsh-memory-evolve` 的规则是：
 
@@ -87,7 +98,7 @@ main 上定的架构决策，不该自动出现在 feature 分支的会话里—
 
 ## 一个设计原则：卸载即净
 
-插件的所有效果随卸载自动清理。这是我在选型时的硬标准：
+插件的所有效果随卸载自动清理。这也是我选插件时的硬标准：
 
 - 不改 DSH 核心代码（零核心修改）
 - 不引运行时依赖（纯插件实现）
@@ -98,7 +109,7 @@ main 上定的架构决策，不该自动出现在 feature 分支的会话里—
 
 ## 写在最后
 
-做这个插件的动机，是发现自己每周都在重复同一批自我介绍：
+让 AI 记住东西的动机很朴素——发现自己每周都在重复同一批自我介绍：
 
 - 项目在哪个目录
 - 用什么数据库、什么端口
@@ -108,4 +119,6 @@ main 上定的架构决策，不该自动出现在 feature 分支的会话里—
 这些信息 AI 完全可以记住，只是默认不记。`dsh-memory-evolve` 做的就是把"记住"这件事
 从偶然变成默认——同时把"记住什么"的决定权留在人这边。
 
-仓库在 [AbelKeithsun/dsh-memory-evolve](https://github.com/AbelKeithsun/dsh-memory-evolve)，欢迎试用和提 issue。
+上游仓库是 [csyangwen/dsh-memory-evolve](https://github.com/csyangwen/dsh-memory-evolve)，
+我的 fork 在 [AbelKeithsun/dsh-memory-evolve](https://github.com/AbelKeithsun/dsh-memory-evolve)。
+喜欢的话请给<b>上游</b>点 star、提 issue。

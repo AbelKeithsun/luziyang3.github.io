@@ -1,17 +1,29 @@
 ---
-title: 把工作数据留在本机：Work-Review 的本地优先设计
+title: 把工作数据留在本机：读 Work-Review 的本地优先设计
 date: 2026-11-05 11:00:00 +0800
 categories: [桌面应用, 隐私]
 tags: [Rust, Svelte, 本地优先, Tauri]
-description: 自动记录你今天做了什么，但数据不出本机。记录 Work-Review 的设计取舍：SQLite 落盘、AI 可选、截图的隐私边界。
+description: 自动记录你今天做了什么，但数据不出本机。笔记：Work-Review 的设计取舍——SQLite 落盘、AI 可选、截图的隐私边界。
+upstream: wm94i/Work-Review
 ---
+
+<div class="callout">
+  <p class="callout-title">归属说明</p>
+  <p>
+    <a href="https://github.com/wm94i/Work-Review">Work-Review</a> 是
+    <a href="https://github.com/wm94i">wm94i</a> 的项目，我
+    <a href="https://github.com/AbelKeithsun/Work-Review">fork</a> 了一份在本机长期使用
+    （也在上游提交过一个 macOS 辅助功能链接的修复）。下面的"我"是作为使用者和读者的我，
+    <b>设计本身属于上游作者</b>。
+  </p>
+</div>
 
 我经常想不起来今天干了什么。
 
 不是健忘——是到了下午五点，上午那三个小时到底花在哪儿，确实说不清。
 翻浏览器历史、翻终端 history、翻聊天记录，能拼出个大概，但拼不出<b>专注度</b>。
 
-[`Work-Review`](https://github.com/AbelKeithsun/Work-Review) 就是解决这个的：
+[`Work-Review`](https://github.com/wm94i/Work-Review) 就是解决这个的：
 自动记录前台应用、浏览页面、窗口标题、使用时长，整理成可回溯的时间线，再生成日报。
 
 但它的设计约束比功能更重要：<b>所有数据只留在本机</b>。
@@ -21,7 +33,7 @@ description: 自动记录你今天做了什么，但数据不出本机。记录 
 这类工具的自然演化方向是上云——数据同步、跨设备、团队看板。每一步都"有用"，
 但每一步都在把<b>最敏感的行为数据</b>（你在什么时候打开了什么、看了多久）交出去。
 
-我的判断是：这类数据的敏感度比通讯录还高。它能还原你的作息、你的关注点、
+我认同上游这个判断：这类数据的敏感度比通讯录还高。它能还原你的作息、你的关注点、
 你在某件事上犹豫了多久。一旦上传，泄露的就不是数据，是<b>行为画像</b>。
 
 所以 Work-Review 的规则是：
@@ -39,19 +51,19 @@ OCR   → $TMPDIR/work-review/  （仅启动时清理）
 
 ## 记录什么，不记录什么
 
-自动记录类工具最容易滑向"全量监控"。我划了几条线：
+自动记录类工具最容易滑向"全量监控"。上游划了几条线：
 
 **记录**：前台应用名、浏览器页面 URL 与标题、窗口标题、时间区间、可选截图、可选 OCR 文本。
 
 **不记录**：按键内容、剪贴板、密码字段（隐私关键词过滤）、锁屏期间的一切。
 
 有个设计细节值得说：<b>锁屏暂停是功能，不是 bug</b>。
-一开始我怀疑"锁屏后记录中断"是缺陷，查了日志才发现是刻意的——锁屏意味着你不在，
+一开始我以为"锁屏后记录中断"是缺陷，查了日志才发现是刻意的——锁屏意味着你不在，
 继续记录只会制造噪音。这类"看起来像 bug 的设计行为"在排查时要先排除，别急着改。
 
 ## 截图的隐私边界
 
-截图是这个功能里最危险的部分。我的处理是：
+截图是这个功能里最危险的部分。项目的处理是：
 
 1. 截图**默认关闭**，显式开启才记录
 2. 截图与 OCR 临时文件有独立目录，启动时清理
@@ -82,11 +94,11 @@ AI 的作用是把碎片拼成叙述：
 - **Svelte**：界面层
 - **SQLite**：本地存储，单文件、可备份、可迁移
 
-顺带一提，macOS 上做这类工具有个绕不开的坑：**辅助功能（AX）授权**。
+顺带一提，macOS 上用这类工具有个绕不开的坑：**辅助功能（AX）授权**。
 采集窗口标题需要 Accessibility 权限，而 ad-hoc 签名的应用一旦重新编译，
 cdhash 变了，TCC 会拒绝匹配已授权的条目——症状是"权限页显示已授权但实际不生效"。
 排查要看 `tccd` 日志里的 `Failed to match existing code requirement`，
-解法是 `tccutil reset` 后重新授权。
+解法是 `tccutil reset` 后重新授权。这个问题我遇到过，也把修复提交回了上游。
 
 ## 写在最后
 
@@ -95,5 +107,6 @@ Work-Review 的定位不是监控，是<b>帮你回忆</b>。
 "今天到底干了什么"这个问题，答案应该属于你自己——存在你的磁盘上，
 用不用 AI 由你决定，删不删由你决定，导出给谁也由你决定。
 
-仓库在 [AbelKeithsun/Work-Review](https://github.com/AbelKeithsun/Work-Review)，
+上游仓库是 [wm94i/Work-Review](https://github.com/wm94i/Work-Review)，
+我的 fork 在 [AbelKeithsun/Work-Review](https://github.com/AbelKeithsun/Work-Review)，
 支持 macOS / Windows / Linux，简中、英、繁中、阿拉伯语四语界面。

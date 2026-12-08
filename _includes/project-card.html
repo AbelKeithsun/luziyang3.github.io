@@ -1,0 +1,42 @@
+{% comment %}
+  项目卡片：project 变量由调用方传入（layout 无关的局部片段）
+  可选参数：
+    show_highlights = true  显示亮点列表
+    truncate_words  = N     描述截断到 N 词（0 或缺省 = 不截断）
+    heading         = h2|h3 卡片标题层级（缺省 h3，项目页用 h2 保证标题层级）
+{% endcomment %}
+{% assign h = heading | default: 'h3' %}
+<div class="project-card">
+  <div class="project-card-head">
+    <{{ h }} class="project-name">
+      <a href="https://github.com/{{ project.repo }}" rel="noopener">{{ project.name }}</a>
+    </{{ h }}>
+    {% if project.fork %}
+      <span class="fork-badge" title="Fork of {{ project.upstream }}">Fork</span>
+    {% endif %}
+  </div>
+
+  {% if project.fork and project.upstream %}
+    <p class="project-upstream">
+      上游：
+      <a href="https://github.com/{{ project.upstream }}" rel="noopener">{{ project.upstream }}</a>
+      {% if project.fork_note %}<span class="fork-note">（{{ project.fork_note }}）</span>{% endif %}
+    </p>
+  {% endif %}
+
+  <p class="project-desc">{% if truncate_words and truncate_words > 0 %}{{ project.description | strip_newlines | truncate: truncate_words }}{% else %}{{ project.description | strip_newlines }}{% endif %}</p>
+
+  {% if show_highlights %}
+    <ul class="project-highlights">
+      {% for highlight in project.highlights %}
+        <li>{{ highlight }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <div class="project-stack">
+    {% for tech in project.stack %}
+      <span class="stack-chip">{{ tech }}</span>
+    {% endfor %}
+  </div>
+</div>

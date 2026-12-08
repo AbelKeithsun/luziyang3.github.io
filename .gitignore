@@ -14,3 +14,6 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# Playwright 截图
+.playwright-cli/
