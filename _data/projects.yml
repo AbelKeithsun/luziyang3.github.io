@@ -1,0 +1,182 @@
+# 开源项目清单
+# 每一项对应 GitHub 上的一个真实仓库；repo 字段用于生成链接与徽章。
+
+- name: dsh-memory-evolve
+  repo: AbelKeithsun/dsh-memory-evolve
+  description: >-
+    为 DeepSeek Harness 带来跨会话长期记忆与后台自我进化能力的纯插件实现：
+    五轨记忆、git 分支感知、技能自我进化、四轨待办、COI 调度、会话广播、
+    会话搜索与提示词管理。零核心修改、零运行时依赖。
+  tags: [DSH 插件, TypeScript, 记忆系统]
+  stack: TypeScript, JavaScript, CSS
+  year: 2026
+  featured: true
+  highlights:
+    - 五轨记忆：用户档案 / 全局事实 / 项目关键记忆 / 项目日志 / 每日日志
+    - 关键记忆按 git 分支生效，跨项目不串味
+    - 技能自我进化 + 四轨待办 + COI 调度 + 会话广播
+    - 卸载即净，不改 DSH 核心代码
+
+- name: DSH-better-sidebar
+  repo: AbelKeithsun/DSH-better-sidebar
+  description: >-
+    DSH 的双工作台：原生右侧栏 + 自绘底部面板，并向所有第三方插件开放
+    ctx.betterSidebar 服务。内置文件树、Git 提交图、可编辑编辑器、
+    子代理拓扑图与多标签终端。
+  tags: [DSH 插件, TypeScript, 工作台]
+  stack: TypeScript, CSS, JavaScript
+  year: 2026
+  featured: true
+  highlights:
+    - 懒加载文件树 + git 状态着色 + 全局搜索 + 拖拽上传
+    - 只读 commit graph：分叉、合并边、标签徽章、按页加载
+    - CodeMirror 可编辑编辑器，Markdown / Mermaid / HTML 沙箱预览
+    - 底部面板多终端标签，布局按会话持久化
+
+- name: dsh-question-nav
+  repo: AbelKeithsun/dsh-question-nav
+  description: >-
+    会话内问题导航：在对话列左边缘叠加一列圆点，一个问题一个点。
+    悬停放大并展开完整问题卡片，点击即跳转到该问题。
+  tags: [DSH 插件, TypeScript, 交互]
+  stack: TypeScript, CSS
+  year: 2026
+  featured: true
+  highlights:
+    - 零运行时依赖，浏览器侧全部外置到 DSH 外壳
+    - 圆点高度自适应，最多占对话区 60% 高度
+    - 悬停逐级放大并展示完整问题文本与发送时间
+    - 分页溢出：▲▼ 三角按钮逐页揭示隐藏圆点
+
+- name: dsh-mcp-switch
+  repo: AbelKeithsun/dsh-mcp-switch
+  description: >-
+    Harness 的「MCP 服务」开关页：先看清每个 MCP 服务器提供哪些工具，
+    再逐个启用或停用，开关运行时热生效，不用重启。
+  tags: [DSH 插件, MCP, 工具治理]
+  stack: JavaScript, Shell
+  year: 2026
+  featured: true
+  highlights:
+    - 不用先开启就能预览工具清单与参数说明
+    - 展示每个服务的上下文 token 估算与合计
+    - 配置指纹做缓存失效，token 轮换自动重探
+    - 探测只读，不调用任何 MCP 工具
+
+- name: dm8-dmq
+  repo: AbelKeithsun/dm8-dmq
+  description: >-
+    在 macOS 以及任何没有 disql 的机器上，用 JDBC 从命令行操作达梦 DM8。
+    纯 Java 单文件，无需 Docker，退出码真实。
+  tags: [数据库, 达梦, 命令行]
+  stack: Java, Shell
+  year: 2026
+  featured: true
+  highlights:
+    - DDL / DML / 查询 / PL/SQL / 存储过程 / 事务全部实测可用
+    - 自带 SQL 分句器，正确处理字符串与 PL/SQL 块里的分号
+    - 退出码真实：0 成功 / 1 SQL 出错 / 2 用法或环境错误
+    - 仓库根目录 SKILL.md 可直接作为 Agent Skill 加载
+
+- name: dm8-disql
+  repo: AbelKeithsun/dm8-disql
+  description: >-
+    给达梦 DM8 的 disql 套一层安全、可脚本化的包装。
+    不重写任何 SQL，只解决密码引号、locale、库路径与退出码四个硬伤。
+  tags: [数据库, 达梦, Shell]
+  stack: Shell
+  year: 2026
+  featured: false
+  highlights:
+    - 密码含 @ 或 # 时不再被错误解析
+    - 强制 UTF-8 locale，中文注释不再吞掉收尾引号
+    - 脚本模式错误能被检出，退出码不再恒为 0
+    - 本机与容器双模式，可选 DM_CONTAINER
+
+- name: Work-Review
+  repo: AbelKeithsun/Work-Review
+  description: >-
+    本地优先的个人工作复盘工具：自动记录前台应用、浏览页面、窗口标题、
+    使用时长与可选截图，整理成可回溯的时间线，并生成日报。
+  tags: [桌面应用, Rust, 隐私优先]
+  stack: Rust, TypeScript, Svelte
+  year: 2026
+  featured: true
+  highlights:
+    - 数据默认只落在本机 SQLite，AI 功能完全可选
+    - 概览、时间线、工作助手、日报共享同一份记录
+    - 桌面头像 Beta，把工作状态直接呈现出来
+    - 简中 / 英 / 繁中 / 阿拉伯语四语界面
+
+- name: lzy_totp
+  repo: AbelKeithsun/lzy_totp
+  description: >-
+    Flutter 编写的两步验证器，对标 andOTP 与 Google Authenticator 的核心功能。
+    一套代码同时构建 Android 与 macOS 两端。
+  tags: [移动应用, Flutter, 安全]
+  stack: Dart, Swift, Kotlin
+  year: 2026
+  featured: true
+  highlights:
+    - RFC 6238 全测试向量覆盖，支持 TOTP 与 HOTP
+    - 密钥加密存储：Android Keystore 包裹 / iOS、macOS Keychain
+    - 恢复码不经任何 MCP 工具暴露给 AI
+    - 内置只监听 127.0.0.1 的 MCP 服务，可一键启停
+
+- name: mynah
+  repo: AbelKeithsun/mynah
+  description: >-
+    可自托管的开源数字人：实时语音对话、管理控制台、知识库与频道发布。
+    一个 GPU 或者没有 GPU 都能跑。
+  tags: [数字人, Go, WebRTC]
+  stack: Go, JavaScript, Python
+  year: 2026
+  featured: false
+  highlights:
+    - Go 实时内核 cored，音视频同步推流
+    - 形象 / TTS / ASR / LLM 引擎均可替换
+    - 形象训练与声音克隆
+    - 一条命令的安装向导
+
+- name: superting
+  repo: AbelKeithsun/superting
+  description: >-
+    超级听记：开源语音听记与会议转写应用，集成 FunASR SenseVoice
+    本地中文转写引擎。
+  tags: [语音识别, 本地优先]
+  stack: Python, TypeScript
+  year: 2026
+  featured: false
+  highlights:
+    - SenseVoice 本地中文转写引擎，数据不出本机
+    - 听记与会议场景的专门流程
+    - 在 sysusugan/superting 基础上持续集成
+
+- name: ung220z-tool
+  repo: AbelKeithsun/ung220z-tool
+  description: >-
+    UNG220Z（九联 / Unionman 中国移动光猫）一键凭据提取工具，
+    仅限在自己设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。
+  tags: [网络设备, 工具]
+  stack: Shell
+  year: 2026
+  featured: false
+  highlights:
+    - 一条命令提取光猫管理凭据
+    - 用于宽带配置迁移与安全自查
+    - 明确限定仅限自己的设备使用
+
+- name: ssh-mcp-server
+  repo: AbelKeithsun/ssh-mcp-server
+  description: >-
+    基于 SSH 的 MCP 服务器：让支持 MCP 协议的 AI 助手通过标准接口执行远程
+    SSH 命令与文件传输，SSH 凭据完全留在本地，不暴露给模型。
+  tags: [MCP, SSH, 安全]
+  stack: TypeScript
+  year: 2026
+  featured: false
+  highlights:
+    - 密码与私钥两种认证，私钥支持 passphrase
+    - 命令白名单 / 黑名单精确控制可执行范围
+    - 上传、下载与服务器列举工具
+    - 凭据隔离，模型永远看不到口令

@@ -1,0 +1,82 @@
+---
+layout: default
+---
+<article class="page-shell-card post">
+  <header class="post-header">
+    {% if page.tag and page.tag != '' %}
+      <p class="post-tag">{{ page.tag }}</p>
+    {% endif %}
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%m月%d日" }}</time>
+      {%- if page.author and page.author != site.author %}
+        <span class="dot">·</span><span>{{ page.author }}</span>
+      {%- endif %}
+      {%- if page.categories and page.categories != empty %}
+        <span class="dot">·</span>
+        {%- for cat in page.categories -%}
+          <span class="cat">{{ cat }}</span>
+        {%- endfor -%}
+      {%- endif %}
+      {%- if page.reading_time %}
+        <span class="dot">·</span><span>约 {{ page.reading_time }} 分钟</span>
+      {%- endif %}
+    </p>
+    {% if page.description %}
+      <p class="post-lead">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if page.toc %}
+    {% assign toc_chunks = content | split: '<h2 id="' %}
+    {% if toc_chunks.size > 1 %}
+      <nav class="toc" aria-label="目录">
+        <p class="toc-title">目录</p>
+        <ul>
+          {% for chunk in toc_chunks offset:1 %}
+            {% assign seg = chunk | split: '">' %}
+            {% assign id = seg[0] %}
+            {% assign raw = seg[1] %}
+            {% if raw %}
+              {% assign text = raw | split: '<' | first | strip %}
+              <li><a href="#{{ id }}">{{ text }}</a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  {% endif %}
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    <p class="post-tags">
+      {%- if page.tags and page.tags != empty -%}
+        {%- for tag in page.tags -%}
+          <a class="tag-pill" href="{{ '/tags/' | relative_url }}#{{ tag | replace: ' ', '-' }}">#{{ tag }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <span class="tag-pill tag-pill-muted">未分类</span>
+      {%- endif -%}
+    </p>
+
+    <nav class="post-nav" aria-label="上下篇">
+      {% if page.previous %}
+        <a class="post-nav-link post-nav-prev" href="{{ page.previous.url | relative_url }}">
+          <span class="post-nav-label">← 上一篇</span>
+          <span class="post-nav-title">{{ page.previous.title }}</span>
+        </a>
+      {% else %}
+        <span></span>
+      {% endif %}
+      {% if page.next %}
+        <a class="post-nav-link post-nav-next" href="{{ page.next.url | relative_url }}">
+          <span class="post-nav-label">下一篇 →</span>
+          <span class="post-nav-title">{{ page.next.title }}</span>
+        </a>
+      {% endif %}
+    </nav>
+  </footer>
+</article>

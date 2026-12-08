@@ -1,0 +1,21 @@
+---
+layout: default
+title: 页面不存在
+permalink: /404.html
+---
+
+<div class="page-shell-card">
+  <div class="error-page">
+    <p class="error-code">404</p>
+    <h1>这个页面找不到了</h1>
+    <p>
+      链接可能已经过期，或者地址拼写有误。
+      可以回到首页，或者直接翻归档看看有没有你想找的内容。
+    </p>
+    <div class="error-actions">
+      <a class="btn btn-primary" href="{{ '/' | relative_url }}">回到首页</a>
+      <a class="btn btn-ghost" href="{{ '/archive/' | relative_url }}">查看归档</a>
+      <a class="btn btn-ghost" href="{{ '/posts/' | relative_url }}">全部文章</a>
+    </div>
+  </div>
+</div>

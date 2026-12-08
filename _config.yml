@@ -1,1 +1,70 @@
-theme: jekyll-theme-cayman
+# ==========================================================================
+#  lzy 的博客 — GitHub Pages 站点配置
+#  https://abelkeithsun.github.io/luziyang3.github.io/
+# ==========================================================================
+
+title: lzy 的博客
+tagline: 造工具、拆东西、把踩过的坑写下来
+description: >-
+  lzy（AbelKeithsun）的个人博客。记录 DSH 插件生态、数据库与运维排障、
+  本地优先工具、逆向工程与开源项目。
+description_en: >-
+  Blog of lzy (AbelKeithsun) — DeepSeek Harness plugin ecosystem, database
+  and ops troubleshooting, local-first tools, reverse engineering and open source.
+author: lzy
+author_en: lzy
+lang: zh-CN
+timezone: Asia/Shanghai
+
+# 项目页（github.io 的仓库页），本地预览时用 site:server 覆盖
+url: "https://abelkeithsun.github.io"
+baseurl: "/luziyang3.github.io"
+
+# 不依赖远端主题：所有布局与样式都在本仓库内自持，Pages 构建不再有外部主题依赖
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+future: true
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github
+  - .jekyll-cache
+  - script
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+  auto_ids: true
+  toc_levels: 2..3
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+  entity_output: as_char
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+      toc: true
+      comments: false
+
+# 侧栏 / 页脚里用到的社交账号
+social:
+  github: AbelKeithsun
+  npm: luziyang2026
+  gitee: abelkeith
+
+# 站点统计（可选，GitHub Pages 不内置，这里仅作为元信息）
+footer_note: 本站由 GitHub Pages 构建，内容全部托管在本仓库。
